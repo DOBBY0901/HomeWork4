@@ -4,29 +4,29 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [Header("Move Settings")]
-    [SerializeField] private float sideSpeed = 4f;    // ÁÂ¿ì ÀÌµ¿ ¼Óµµ
-    [SerializeField] private float forwardSpeed = 5f; // ¾ÕÀ¸·Î ÀÌµ¿ ¼Óµµ
-    [SerializeField] private float xLimit = 4f;       // ÁÂ¿ì ÀÌµ¿ Á¦ÇÑ
+    [SerializeField] private float sideSpeed = 4f;      // ì¢Œìš° ì´ë™ ì†ë„
+    [SerializeField] private float forwardSpeed = 5f;   // ìë™ ì „ì§„ ì†ë„
+    [SerializeField] private float xLimit = 4f;         // ì¢Œìš° ì´ë™ ì œí•œ
 
-    [Header("Animation")]
-    [SerializeField] private Animator animator;
-    [SerializeField] private string moveXParam = "MoveX";
+    [Header("Rotation")]
+    [SerializeField] private Vector3 fixedRotation = new Vector3(0f, 180f, 0f);
 
     private float moveX;
 
     private void Update()
     {
-        
         HandleInput();
         Move();
-        UpdateAnimation();
+        // ìºë¦­í„° íšŒì „ ê³ ì •
+        transform.rotation = Quaternion.Euler(fixedRotation);
     }
 
-    // A/D ÀÔ·Â ¹Ş±â
+    // A / D ì…ë ¥ ì²˜ë¦¬
     private void HandleInput()
     {
-      
-            moveX = 0f;
+        moveX = 0f;
+
+        if (Keyboard.current == null) return;
 
         if (Keyboard.current.aKey.isPressed)
         {
@@ -35,26 +35,26 @@ public class PlayerController : MonoBehaviour
         else if (Keyboard.current.dKey.isPressed)
         {
             moveX = 1f;
-        
         }
     }
 
-    //ÁÂ¿ì ÀÌµ¿
+    // ìë™ ì „ì§„ + ì¢Œìš° ì´ë™
     private void Move()
     {
-        transform.position += Vector3.back * Time.deltaTime * forwardSpeed; // ¾ÕÀ¸·Î °è¼Ó ÀÌµ¿
+        // ì•ìœ¼ë¡œ ì´ë™ (-Z ë°©í–¥)
+        transform.position += Vector3.back * forwardSpeed * Time.deltaTime;
+
+        // ì¢Œìš° ì´ë™
         transform.position += Vector3.left * moveX * sideSpeed * Time.deltaTime;
 
-        // ÁÂ¿ì ÀÌµ¿ ¹üÀ§ Á¦ÇÑ
+        // ì¢Œìš° ë²”ìœ„ ì œí•œ
         float clampedX = Mathf.Clamp(transform.position.x, -xLimit, xLimit);
-        transform.position = new Vector3(clampedX, transform.position.y, transform.position.z);
+
+        transform.position = new Vector3(
+            clampedX,
+            transform.position.y,
+            transform.position.z
+        );
     }
 
-    // Animator¿¡ ÁÂ¿ì ÀÔ·Â°ª Àü´Ş
-    private void UpdateAnimation()
-    {
-        if (animator == null) return;
-
-        animator.SetFloat(moveXParam, moveX);
-    }
 }

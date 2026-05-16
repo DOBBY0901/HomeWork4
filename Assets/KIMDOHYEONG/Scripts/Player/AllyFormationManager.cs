@@ -29,18 +29,18 @@ public class AllyFormationManager : MonoBehaviour
     }
 
     // 아군 수를 직접 설정
-    public void SetAllyCount(int value)
+    public void SetAllyCount(int newCount)
     {
-        allyCount = Mathf.Max(0, value);
+        // 최소 1명 보장
+        allyCount = Mathf.Max(1, newCount);
+
         RefreshAllies();
     }
-
     // 아군 수 증가
     public void AddAlly(int amount)
     {
         SetAllyCount(allyCount + amount);
     }
-
     // 아군 수 감소
     public void RemoveAlly(int amount)
     {
@@ -50,7 +50,7 @@ public class AllyFormationManager : MonoBehaviour
     // 현재 아군 수에 맞게 보이는 아군 갱신
     private void RefreshAllies()
     {
-        int visibleCount = Mathf.Min(allyCount, maxVisibleAlly); 
+        int visibleCount = Mathf.Min(allyCount, maxVisibleAlly);
 
         while (visibleAllies.Count < visibleCount)
         {

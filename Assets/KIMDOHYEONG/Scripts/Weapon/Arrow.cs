@@ -4,6 +4,7 @@ public class Arrow : MonoBehaviour
 {
     [SerializeField] private float speed = 15f;
     [SerializeField] private float lifeTime = 3f;
+    [SerializeField] private int damage = 1;
 
     private float timer;
 
@@ -20,6 +21,17 @@ public class Arrow : MonoBehaviour
 
         if (timer >= lifeTime)
         {
+            Destroy(gameObject);
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Enemy enemy = other.GetComponent<Enemy>();
+
+        if (enemy != null)
+        {
+            enemy.TakeDamage(damage);
             Destroy(gameObject);
         }
     }

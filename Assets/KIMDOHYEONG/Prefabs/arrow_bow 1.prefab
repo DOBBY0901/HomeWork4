@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acf946935aadbdd43a80c871640fab35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Arrow
-  speed: 50
+  speed: 25
   lifeTime: 10
   damage: 1
 --- !u!65 &-5955437738080802465

@@ -4,13 +4,25 @@ public class AllyShooter : MonoBehaviour
 {
     [Header("Refs")]
     [SerializeField] private AllyFormationManager allyFormationManager;
-    [SerializeField] private GameObject projectilePrefab;
     [SerializeField] private Transform firePoint;
+
+    [Header("Arrow Prefabs")]
+    [SerializeField] private GameObject normalArrowPrefab;
+    [SerializeField] private GameObject powerArrowPrefab;
 
     [Header("Fire Settings")]
     [SerializeField] private float fireInterval = 0.5f;
+    [SerializeField] private int arrowsPerRow = 5;
+    [SerializeField] private float spacingX = 0.5f;
+    [SerializeField] private float spacingZ = 0.5f;
 
     private float fireTimer;
+    private GameObject currentArrowPrefab;
+
+    private void Start()
+    {
+        currentArrowPrefab = normalArrowPrefab;
+    }
 
     private void Update()
     {
@@ -26,31 +38,20 @@ public class AllyShooter : MonoBehaviour
     private void Fire()
     {
         if (allyFormationManager == null) return;
-        if (projectilePrefab == null) return;
+        if (currentArrowPrefab == null) return;
         if (firePoint == null) return;
 
-        int count = allyFormationManager.ProjectileCount;
-
-        int bulletsPerRow = 5;   // 한 줄당 5발
-        float spacingX = 0.5f;   // 좌우 간격
-        float spacingZ = 0.5f;   // 줄 간격
+        int count = allyFormationManager.AllyCount;
 
         for (int i = 0; i < count; i++)
         {
-            int row = i / bulletsPerRow;
-            int col = i % bulletsPerRow;
+            int row = i / arrowsPerRow;
+            int col = i % arrowsPerRow;
 
-            // 현재 줄에 들어갈 실제 발사 개수
-            int startIndex = row * bulletsPerRow;
-            int bulletsInThisRow = Mathf.Min(
-                bulletsPerRow,
-                count - startIndex
-            );
+            int startIndex = row * arrowsPerRow;
+            int arrowsInThisRow = Mathf.Min(arrowsPerRow, count - startIndex);
 
-            // 중앙 정렬
-            float x = (col - (bulletsInThisRow - 1) * 0.5f) * spacingX;
-
-            // 뒤쪽 줄일수록 살짝 뒤에서 생성
+            float x = (col - (arrowsInThisRow - 1) * 0.5f) * spacingX;
             float z = -row * spacingZ;
 
             Vector3 spawnPos =
@@ -59,10 +60,18 @@ public class AllyShooter : MonoBehaviour
                 firePoint.forward * z;
 
             Instantiate(
-                projectilePrefab,
+                currentArrowPrefab,
                 spawnPos,
                 firePoint.rotation
             );
+        }
+    }
+
+    public void ChangeToPowerArrow()
+    {
+        if (powerArrowPrefab != null)
+        {
+            currentArrowPrefab = powerArrowPrefab;
         }
     }
 }

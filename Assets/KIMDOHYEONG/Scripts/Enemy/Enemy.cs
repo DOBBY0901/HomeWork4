@@ -5,9 +5,12 @@ public class Enemy : MonoBehaviour
     [Header("Stats")]
     [SerializeField] private int maxHp = 3;
     [SerializeField] private float moveSpeed = 3f;
+    [SerializeField] private int damage = 1;
+
 
     private int currentHp;
     private Transform target;
+    public int Damage => damage;
 
     private void Start()
     {

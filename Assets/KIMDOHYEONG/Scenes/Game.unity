@@ -1616,7 +1616,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MathGateSpawner
   blueGatePrefab: {fileID: 5112597208209767360, guid: f999aa807e761344bb468ba977a1713b, type: 3}
   redGatePrefab: {fileID: 8452957319566892789, guid: d4cd057768e873141af93da867c5a707, type: 3}
-  minSpawnInterval: 2
+  minSpawnInterval: 3
   maxSpawnInterval: 6
   leftLaneX: -5
   rightLaneX: 5
@@ -1794,13 +1794,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.9396927, z: -0.3420201, w: 0}
+  m_LocalRotation: {x: 0, y: 0.92387956, z: -0.38268343, w: 0}
   m_LocalPosition: {x: 0, y: 27, z: 5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 40, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 45, y: 180, z: 0}
 --- !u!114 &963194229
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1860,7 +1860,7 @@ MonoBehaviour:
   target: {fileID: 543450653607751502}
   offset: {x: 0, y: 22, z: 15}
   followSpeed: 5
-  fixedRotation: {x: 40, y: 180, z: 0}
+  fixedRotation: {x: 45, y: 180, z: 0}
 --- !u!1001 &1017609638
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1977,6 +1977,7 @@ Transform:
   m_Children:
   - {fileID: 1435322543}
   - {fileID: 870443170}
+  - {fileID: 1723119174}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1146973595
@@ -2128,12 +2129,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 356a0e4ec6bbb524d934fcd33072ee41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefab: {fileID: 1700089058448980709, guid: 279a0a52d55c7c1479d2c949d45e738d, type: 3}
+  normalEnemyPrefab: {fileID: 1700089058448980709, guid: 279a0a52d55c7c1479d2c949d45e738d, type: 3}
+  tankerEnemyPrefab: {fileID: 968290794356165847, guid: fda3cd92c1da6ab4bafed79c002a9521, type: 3}
   target: {fileID: 543450653607751502}
-  spawnInterval: 0.3
-  spawnCount: 3
   minX: -5
   maxX: 5
+  tankerChance: 0.3
+  startInterval: 2
+  minInterval: 0.1
+  startSpawnCount: 1
+  maxSpawnCount: 30
+  difficultyUpTime: 5
 --- !u!1 &1450407185 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9029523311224020462, guid: 9e0728782607b824b9415f1d118e4d51, type: 3}
@@ -2509,6 +2515,58 @@ MonoBehaviour:
   moveSpeed: 20
   resetZ: 10
   spawnZ: -130
+--- !u!1 &1723119173
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1723119174}
+  - component: {fileID: 1723119175}
+  m_Layer: 0
+  m_Name: ObstacleSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1723119174
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723119173}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.14, y: -21, z: -65.79}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1036071307}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1723119175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723119173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0555fc7c9c7c404481525771a760950, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
+  obstaclePrefab: {fileID: 7506081722885807470, guid: 020193c3eacc4b24a83bce6f5db03ecd, type: 3}
+  leftLaneX: -2.5
+  centerLaneX: 0
+  rightLaneX: 2.5
+  spawnTimes:
+  - 15
+  - 30
+  - 45
 --- !u!1 &1836947326
 GameObject:
   m_ObjectHideFlags: 0
@@ -16363,7 +16421,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4048926669430614491, guid: 341fb995477a25e4599fa5efb2615430, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10.37
+      value: -6.69
       objectReference: {fileID: 0}
     - target: {fileID: 4048926669430614491, guid: 341fb995477a25e4599fa5efb2615430, type: 3}
       propertyPath: m_LocalRotation.w
@@ -16425,6 +16483,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5594032595763876787, guid: 341fb995477a25e4599fa5efb2615430, type: 3}
+      propertyPath: powerArrowPrefab
+      value: 
+      objectReference: {fileID: 919132149155446097, guid: 171dbc212b13dfa4e921c9a3d540a95d, type: 3}
+    - target: {fileID: 5594032595763876787, guid: 341fb995477a25e4599fa5efb2615430, type: 3}
+      propertyPath: normalArrowPrefab
+      value: 
+      objectReference: {fileID: 919132149155446097, guid: db89ccee31a66c74690f9b33c2437fd2, type: 3}
     - target: {fileID: 5786745181203508765, guid: 341fb995477a25e4599fa5efb2615430, type: 3}
       propertyPath: m_IsActive
       value: 0
